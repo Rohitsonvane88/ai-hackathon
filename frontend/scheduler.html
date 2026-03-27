@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hail Hydra | Maintenance Scheduler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="scheduler">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-orange" aria-hidden="true"></div>
+
+    <header class="scheduler-topbar reveal">
+        <div>
+            <p class="eyebrow">Factory Cluster A1</p>
+            <h1>Maintenance Scheduler</h1>
+        </div>
+        <div class="topbar-actions">
+            <button class="btn btn-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark mode">Light Mode</button>
+            <a class="btn btn-outline" href="index.html">Dashboard</a>
+            <button id="scheduleNowBtn" class="btn btn-primary" type="button">Schedule Now</button>
+        </div>
+    </header>
+
+    <main class="scheduler-layout reveal">
+        <section class="calendar-panel">
+            <div class="calendar-header">
+                <div class="calendar-heading-wrap">
+                    <h2 id="calendarMonthLabel">March 2026</h2>
+                    <p id="calendarRangeLabel" class="calendar-range-label">Monthly maintenance board</p>
+                </div>
+                <div class="calendar-toolbar" role="group" aria-label="Calendar view controls">
+                    <div class="calendar-nav" role="group" aria-label="Calendar period navigation">
+                        <button id="calendarPrevBtn" class="nav-btn" type="button" aria-label="Previous period">Previous</button>
+                        <button id="calendarNextBtn" class="nav-btn" type="button" aria-label="Next period">Next</button>
+                    </div>
+                    <div class="view-toggle" id="calendarViewToggle">
+                        <button class="view-btn active" type="button" data-view="month" aria-pressed="true">Month</button>
+                        <button class="view-btn" type="button" data-view="week" aria-pressed="false">Week</button>
+                    </div>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid" aria-label="Maintenance calendar"></div>
+        </section>
+    </main>
+
+    <div class="chat-drawer" id="chatDrawer" aria-hidden="true">
+        <div class="chat-shell">
+            <button id="closeChatBtn" class="close-btn" type="button" aria-label="Close">x</button>
+            <h2>AI Maintenance Planner</h2>
+            <p class="drawer-sub">Optimize this week while minimizing downtime.</p>
+
+            <div class="multiselect" id="multiSelectRoot">
+                <button id="multiSelectToggle" class="multiselect-toggle" type="button">Select equipment</button>
+                <div class="multiselect-menu" id="multiSelectMenu">
+                    <label><input type="checkbox" value="Lathe-01" checked />Lathe-01</label>
+                    <label><input type="checkbox" value="Pump-02" checked />Pump-02</label>
+                    <label><input type="checkbox" value="Conveyor-04" />Conveyor-04</label>
+                    <label><input type="checkbox" value="Compressor-03" />Compressor-03</label>
+                    <label><input type="checkbox" value="RobotArm-07" />RobotArm-07</label>
+                </div>
+            </div>
+
+            <div class="chat-log" id="chatLog">
+                <div class="msg ai">Planning copilot online. Tell me your target schedule objective.</div>
+                <div class="msg user">Schedule maintenance this week minimizing downtime</div>
+            </div>
+
+            <form id="chatForm" class="chat-input-row">
+                <input id="chatInput" type="text" placeholder="Type scheduling request..." required />
+                <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+
+            <div id="scheduleActions"></div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal" aria-hidden="true">
+        <div class="confirm-card">
+            <h3>Confirm adding maintenance events?</h3>
+            <p>These recommendations will be inserted into the calendar and marked as newly planned.</p>
+            <div class="confirm-actions">
+                <button id="cancelConfirmBtn" class="btn btn-ghost" type="button">Cancel</button>
+                <button id="confirmAddBtn" class="btn btn-primary" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="editEventModal" aria-hidden="true">
+        <div class="confirm-card">
+            <h3>Update Maintenance Event</h3>
+            <form id="editEventForm">
+                <div class="form-group">
+                    <label for="editEventEquipment">Equipment</label>
+                    <input type="text" id="editEventEquipment" required />
+                </div>
+                <div class="form-group">
+                    <label for="editEventDay">Day</label>
+                    <input type="number" id="editEventDay" min="1" max="31" required />
+                </div>
+                <div class="form-group">
+                    <label for="editEventTime">Time</label>
+                    <input type="text" id="editEventTime" placeholder="HH:MM" required />
+                </div>
+                <div class="form-group">
+                    <label for="editEventDuration">Duration (mins)</label>
+                    <input type="number" id="editEventDuration" min="30" max="480" required />
+                </div>
+                <input type="hidden" id="editEventId" />
+                <div class="confirm-actions">
+                    <button id="cancelEditBtn" class="btn btn-ghost" type="button">Cancel</button>
+                    <button id="confirmEditBtn" class="btn btn-primary" type="submit">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

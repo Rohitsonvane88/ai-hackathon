@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Hail Hydra | Predictive Maintenance AI</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="landing">
+	<div class="bg-grid" aria-hidden="true"></div>
+	<div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
+	<div class="bg-glow bg-glow-orange" aria-hidden="true"></div>
+
+	<header class="top-nav reveal">
+		<a class="brand" href="index.html">
+			<span class="brand-mark"></span>
+			<span class="brand-text">HAIL HYDRA // MAINT-AI</span>
+		</a>
+		<div class="topbar-actions">
+			<button class="btn btn-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark mode">Light Mode</button>
+			<a class="btn btn-outline" href="scheduler.html">Scheduler</a>
+		</div>
+	</header>
+
+	<main class="landing-shell">
+		<section class="hero reveal">
+			<p class="eyebrow">Industrial Intelligence Layer</p>
+			<h1>Predict. Prevent. Perform.</h1>
+			<p class="subhead">AI-powered maintenance intelligence for mission-critical manufacturing equipment.</p>
+			<div class="hero-actions">
+				<a class="btn btn-primary" href="scheduler.html">Open Scheduler</a>
+				<a class="btn btn-ghost" href="scheduler.html">Start AI Planning</a>
+			</div>
+		</section>
+
+		<section class="status-panel reveal" aria-label="Live system status">
+			<h2>Live System Status</h2>
+			<div class="status-grid">
+				<article class="status-card">
+					<p class="status-label">Equipment at risk</p>
+					<p class="status-value warning">04</p>
+					<p class="status-trend">+1 in last 24h</p>
+				</article>
+				<article class="status-card">
+					<p class="status-label">Upcoming maintenance</p>
+					<p class="status-value accent">12</p>
+					<p class="status-trend">Next: Lathe-01 (2 days)</p>
+				</article>
+				<article class="status-card">
+					<p class="status-label">System uptime</p>
+					<p class="status-value safe">99.3%</p>
+					<p class="status-trend">Within SLA</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="health-insights reveal">
+			<article class="health-panel" aria-label="Equipment health and usage analytics">
+				<div class="health-head">
+					<h2>Equipment Analytics</h2>
+					<label class="equip-selector">
+						<span>Equipment</span>
+						<select id="landingEquipmentSelect" aria-label="Select equipment for charts"></select>
+					</label>
+				</div>
+
+				<div class="analytics-grid">
+					<section class="chart-card">
+						<h3>Usage Trend (7 Days)</h3>
+						<div id="usageLineChart" class="line-chart" role="img" aria-label="Equipment usage line chart"></div>
+					</section>
+					<section class="chart-card">
+						<h3>Health Composition</h3>
+						<div id="healthPieChart" class="pie-chart" role="img" aria-label="Equipment health pie chart"></div>
+						<div class="legend" id="healthLegend"></div>
+					</section>
+				</div>
+			</article>
+
+			<article class="insights-panel" aria-label="AI insights feed">
+				<h2>AI Insights Feed</h2>
+				<div class="insights-feed">
+					<div class="feed-card">
+						<p class="feed-time">02m ago</p>
+						<p>Lathe-01 requires maintenance in 2 days</p>
+					</div>
+					<div class="feed-card">
+						<p class="feed-time">08m ago</p>
+						<p>Pump-02 shows anomaly spike</p>
+					</div>
+					<div class="feed-card">
+						<p class="feed-time">14m ago</p>
+						<p>Conveyor-04 vibration baseline increased by 17%</p>
+					</div>
+					<div class="feed-card">
+						<p class="feed-time">29m ago</p>
+						<p>Compressor-03 thermal pattern stable after last service</p>
+					</div>
+					<div class="feed-card">
+						<p class="feed-time">46m ago</p>
+						<p>RobotArm-07 servo wear trajectory moved to warning zone</p>
+					</div>
+				</div>
+			</article>
+		</section>
+	</main>
+
+	<footer class="console-footer reveal" aria-label="System and advisory information">
+		<p class="footer-line">SYS-CONSOLE :: FACTORY CLUSTER A1 :: AI ENGINE ONLINE :: LATENCY 12ms</p>
+		<p class="footer-disclaimer">Advisory Notice: AI outputs are recommendations only. Manual verification by a qualified maintenance planner is required before creating or executing any maintenance plan.</p>
+		<div class="footer-meta">
+			<span>Model Layer: Predictive Scheduling Assistant v1.4</span>
+			<span>Last Data Sync: 27 Mar 2026, 09:42 UTC</span>
+			<span>Verification Required: Safety, spare parts, crew availability, production windows</span>
+		</div>
+	</footer>
+
+	<script src="app.js"></script>
+</body>
+</html>

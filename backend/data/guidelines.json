@@ -1,0 +1,10 @@
+[
+  {"machine_type": "general", "guideline": "If process temperature exceeds 310K, inspect cooling systems immediately."},
+  {"machine_type": "general", "guideline": "If torque exceeds 60 Nm, machine is under high stress and should be checked."},
+  {"machine_type": "general", "guideline": "If rotational speed exceeds 2000 rpm, inspect for imbalance or vibration."},
+  {"machine_type": "general", "guideline": "If tool wear exceeds 200 minutes, replace or service tools."},
+  {"machine_type": "general", "guideline": "If failure probability is high, prioritize maintenance scheduling."},
+  {"machine_type": "general", "guideline": "If both temperature and torque are high, immediate shutdown inspection is recommended."},
+  {"machine_type": "general", "guideline": "Routine maintenance should be done every 300 runtime hours."},
+  {"machine_type": "general", "guideline": "Sudden spikes in RPM or torque indicate imminent mechanical failure."}
+]

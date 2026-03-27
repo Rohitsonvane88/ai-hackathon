@@ -1,0 +1,28 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+python-multipart
+nltk
+
+# Data & ML
+
+pandas
+numpy
+scikit-learn
+
+# RAG / LLM
+
+langchain
+langchain-openai
+faiss-cpu
+sentence-transformers
+
+# PDF handling
+
+pypdf
+reportlab
+
+# Optional utilities
+
+tqdm
