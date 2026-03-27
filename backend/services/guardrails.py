@@ -51,6 +51,13 @@ GENERIC_THANKS_TERMS = [
 "thanks", "thank", "thankyou", "thx", "ty"
 ]
 
+COMMON_TOKEN_NORMALIZATIONS = {
+    "maintainance": "maintenance",
+    "maintenence": "maintenance",
+    "equipement": "equipment",
+    "machinary": "machine",
+}
+
 # -------------------------------
 
 # DISCLAIMER
@@ -101,6 +108,8 @@ def normalize_query(query: str):
     except LookupError:
         # Fallback tokenizer if NLTK resources are unavailable in the runtime environment.
         tokens = re.findall(r"\b\w+\b", query.lower())
+
+    tokens = [COMMON_TOKEN_NORMALIZATIONS.get(token, token) for token in tokens]
     lemmas = [lemmatizer.lemmatize(word) for word in tokens]
     return lemmas
 

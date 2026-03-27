@@ -3,6 +3,7 @@ import json
 import importlib
 import hashlib
 import math
+import logging
 from datetime import date, timedelta
 
 
@@ -123,7 +124,7 @@ class MaintenanceRAG:
     # -------------------------------
     # BUILD VECTOR STORE
     # -------------------------------
-    def build_vectorstore(self, json_path: str, pdf_path: str = None):
+    def build_vectorstore(self, json_path: str, pdf_path: str = None, cache_dir: str = "backend/models/faiss_index"):
         FAISS = _load_symbol(
             ["langchain_community.vectorstores", "langchain.vectorstores"],
             "FAISS"
@@ -143,6 +144,26 @@ class MaintenanceRAG:
 
         documents = []
 
+        # Prefer HuggingFace embeddings; fallback to deterministic local embeddings offline.
+        try:
+            embeddings = HuggingFaceEmbeddings(
+                model_name="all-MiniLM-L6-v2"
+            )
+        except Exception:
+            embeddings = _LocalHashEmbeddings()
+
+        # Try loading a prebuilt local FAISS index to avoid rebuild on startup.
+        if cache_dir and os.path.isdir(cache_dir):
+            try:
+                self.vectorstore = FAISS.load_local(
+                    cache_dir,
+                    embeddings,
+                    allow_dangerous_deserialization=True,
+                )
+                return
+            except Exception as e:
+                logging.warning("Failed to load cached FAISS index from %s: %s", cache_dir, str(e))
+
         # Load JSON
         documents.extend(self.load_json_documents(json_path))
 
@@ -158,15 +179,15 @@ class MaintenanceRAG:
 
         split_docs = splitter.split_documents(documents)
 
-        # Prefer HuggingFace embeddings; fallback to deterministic local embeddings offline.
-        try:
-            embeddings = HuggingFaceEmbeddings(
-                model_name="all-MiniLM-L6-v2"
-            )
-            self.vectorstore = FAISS.from_documents(split_docs, embeddings)
-        except Exception:
-            local_embeddings = _LocalHashEmbeddings()
-            self.vectorstore = FAISS.from_documents(split_docs, local_embeddings)
+        self.vectorstore = FAISS.from_documents(split_docs, embeddings)
+
+        # Persist index so subsequent restarts avoid expensive embedding/index rebuild.
+        if cache_dir:
+            try:
+                os.makedirs(cache_dir, exist_ok=True)
+                self.vectorstore.save_local(cache_dir)
+            except Exception as e:
+                logging.warning("Failed to save FAISS index cache to %s: %s", cache_dir, str(e))
 
     # -------------------------------
     # SETUP QA CHAIN
